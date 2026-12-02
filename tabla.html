@@ -29,55 +29,102 @@
                 <h1 class="titulo-animado">Destinos turísticos disponibles</h1>
                 <p>Consulta la duración, el precio y la disponibilidad de nuestros paquetes.</p>
             </div>
+            <div class="filtros-tabla" role="group" aria-label="Filtrar destinos">
+                <button type="button" class="boton boton-principal filtro-btn activo-filtro" data-filtro="todos">Todos</button>
+                <button type="button" class="boton boton-secundario filtro-btn" data-filtro="nacional">Nacionales (Perú)</button>
+                <button type="button" class="boton boton-secundario filtro-btn" data-filtro="internacional">Internacionales</button>
+                <button type="button" class="boton boton-secundario filtro-btn" data-filtro="disponible">Solo disponibles</button>
+            </div>            
             <div class="tabla-contenedor">
                 <table>
                     <caption>Paquetes turísticos 2026</caption>
                     <thead>
                         <tr>
-                            <th>Destino</th>
-                            <th>País</th>
-                            <th>Duración</th>
-                            <th>Precio</th>
-                            <th>Disponibilidad</th>
+                            <th scope="col">Destino</th>
+                            <th scope="col">País</th>
+                            <th scope="col">Duración</th>
+                            <th scope="col">Precio</th>
+                            <th scope="col">Disponibilidad</th>
+                            <th scope="col">Detalle</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <th>Cusco</th>
+                        <tr data-tipo="nacional" data-estado="disponible">
+                            <th scope="row">Cusco</th>
                             <td>Perú</td>
-                            <td>4 días</td>
-                            <td>S/ 750</td>
-                            <td>Disponible</td>
+                            <td>4 días / 3 noches</td>
+                            <td class="precio">S/ 750</td>
+                            <td><span class="estado estado-disponible">Disponible</span></td>
+                            <td>
+                                <button type="button" class="boton boton-secundario btn-detalles"
+                                    data-titulo="Cusco (4 días)"
+                                    data-descripcion="Incluye traslados, 3 noches con desayuno, City Tour, Valle Sagrado y Machu Picchu. Precio: S/ 750.">
+                                    Ver detalle
+                                </button>
+                            </td>
                         </tr>
-                        <tr class="fila-alterna">
-                            <th>Arequipa</th>
+                        <tr class="fila-alterna" data-tipo="nacional" data-estado="disponible">
+                            <th scope="row">Arequipa</th>
                             <td>Perú</td>
-                            <td>3 días</td>
-                            <td>S/ 550</td>
-                            <td>Disponible</td>
+                            <td>3 días / 2 noches</td>
+                            <td class="precio">S/ 550</td>
+                            <td><span class="estado estado-disponible">Disponible</span></td>
+                            <td>
+                                <button type="button" class="boton boton-secundario btn-detalles"
+                                    data-titulo="Arequipa (3 días)"
+                                    data-descripcion="Incluye traslados, hotel, Monasterio de Santa Catalina y Valle del Colca. Precio: S/ 550.">
+                                    Ver detalle
+                                </button>
+                            </td>
                         </tr>
-                        <tr>
-                            <th>Tarapoto</th>
+                        <tr data-tipo="nacional" data-estado="disponible">
+                            <th scope="row">Tarapoto</th>
                             <td>Perú</td>
-                            <td>4 días</td>
-                            <td>S/ 680</td>
-                            <td>Disponible</td>
+                            <td>4 días / 3 noches</td>
+                            <td class="precio">S/ 680</td>
+                            <td><span class="estado estado-disponible">Disponible</span></td>
+                            <td>
+                                <button type="button" class="boton boton-secundario btn-detalles"
+                                    data-titulo="Tarapoto (4 días)"
+                                    data-descripcion="Incluye traslados, alojamiento, Cataratas de Ahuashiyacu, Laguna Azul y Lamas. Precio: S/ 680.">
+                                    Ver detalle
+                                </button>
+                            </td>
                         </tr>
-                        <tr class="fila-alterna">
-                            <th>Cancún</th>
+                        <tr class="fila-alterna" data-tipo="internacional" data-estado="disponible">
+                            <th scope="row">Cancún</th>
                             <td>México</td>
-                            <td>5 días</td>
-                            <td>S/ 2,500</td>
-                            <td>Disponible</td>
+                            <td>5 días / 4 noches</td>
+                            <td class="precio">S/ 2,500</td>
+                            <td><span class="estado estado-disponible">Disponible</span></td>
+                            <td>
+                                <button type="button" class="boton boton-secundario btn-detalles"
+                                    data-titulo="Cancún (5 días)"
+                                    data-descripcion="Paquete internacional de 5 días a Cancún, México. Disponible para cotización y reserva. Precio: S/ 2,500.">
+                                    Ver detalle
+                                </button>
+                            </td>
                         </tr>
-                        <tr>
-                            <th>Cartagena</th>
+                        <tr data-tipo="internacional" data-estado="agotado">
+                            <th scope="row">Cartagena</th>
                             <td>Colombia</td>
-                            <td>5 días</td>
-                            <td>S/ 2,200</td>
-                            <td>Agotado</td>
+                            <td>5 días / 4 noches</td>
+                            <td class="precio">S/ 2,200</td>
+                            <td><span class="estado estado-agotado">Agotado</span></td>
+                            <td>
+                                <button type="button" class="boton boton-secundario btn-detalles"
+                                    data-titulo="Cartagena (5 días) - Agotado"
+                                    data-descripcion="Cupos agotados para la salida actual. Puedes registrarte para consultar próximas fechas o lista de espera.">
+                                    Ver detalle
+                                </button>
+                            </td>
                         </tr>
                     </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="6">* Tarifas referenciales en soles (S/) sujetas a disponibilidad y temporada.</td>
+                        </tr>
+                    </tfoot>
                 </table>
             </div>
 
@@ -99,5 +146,7 @@
         </div>
     </footer>
     <script src="js/Interacciones.js"></script>
+    <script src="js/Tabla.js"></script>
+
 </body>
 </html>

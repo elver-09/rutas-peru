@@ -360,3 +360,43 @@ footer p {
 .modal.mostrar {
     display: flex;
 }
+.precio {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.estado {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.estado-disponible {
+    background-color: #dff5e8;
+    color: #156b39;
+}
+
+.estado-agotado {
+    background-color: #fde4e1;
+    color: #9e2a2b;
+}
+
+tfoot td {
+    font-size: 13px;
+    color: #555555;
+    background-color: #fafafa;
+}
+
+.filtros-tabla {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.filtro-btn.activo-filtro {
+    outline: 2px solid #0f4f65;
+    outline-offset: 2px;
+}
